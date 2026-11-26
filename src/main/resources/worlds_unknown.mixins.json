@@ -1,0 +1,15 @@
+{
+	"required": true,
+	"package": "com.tyton.worlds_unknown.mixin",
+	"compatibilityLevel": "JAVA_17",
+	"mixins": [
+		"GeneratorOptionsMixin",
+		"WorldsUnknownMixin"
+	],
+	"injectors": {
+		"defaultRequire": 1
+	},
+	"overwrites": {
+		"requireAnnotations": true
+	}
+}

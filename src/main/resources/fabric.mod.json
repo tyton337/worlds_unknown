@@ -1,0 +1,37 @@
+{
+	"schemaVersion": 1,
+	"id": "worlds_unknown",
+	"version": "${version}",
+	"name": "Worlds Unknown",
+	"description": "This mod allows you to reset the world outside of a given radius, allowing you to always have new areas to explore.",
+	"authors": [
+		"Tyton337"
+	],
+	"contact": {
+		"homepage": "https://fabricmc.net/",
+		"sources": "https://github.com/FabricMC/fabric-example-mod"
+	},
+	"license": "MIT",
+	"icon": "assets/worlds_unknown/icon.png",
+	"environment": "*",
+	"entrypoints": {
+		"main": [
+			"com.tyton.worlds_unknown.WorldsUnknown"
+		],
+		"client": [
+			"com.tyton.worlds_unknown.WorldsUnknownClient"
+		],
+		"fabric-datagen": [
+			"com.tyton.worlds_unknown.WorldsUnknownDataGenerator"
+		]
+	},
+	"mixins": [
+		"worlds_unknown.mixins.json"
+	],
+	"depends": {
+		"fabricloader": ">=0.19.2",
+		"minecraft": "~1.20.1",
+		"java": ">=17",
+		"fabric-api": "*"
+	}
+}
