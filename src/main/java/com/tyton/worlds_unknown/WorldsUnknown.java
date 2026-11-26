@@ -1,6 +1,8 @@
 package com.tyton.worlds_unknown;
 
 import com.tyton.worlds_unknown.command.ReseedCommand;
+import com.tyton.worlds_unknown.config.WorldsUnknownConfig;
+import com.tyton.worlds_unknown.reseed.PetRescue;
 import com.tyton.worlds_unknown.reseed.PlayerRelocator;
 import com.tyton.worlds_unknown.reseed.Reseed;
 import net.fabricmc.api.ModInitializer;
@@ -16,8 +18,10 @@ public class WorldsUnknown implements ModInitializer {
 
 	@Override
 	public void onInitialize() {
+		WorldsUnknownConfig.load();
 		ServerLifecycleEvents.SERVER_STARTING.register(Reseed::onStarting);
 		ServerPlayConnectionEvents.JOIN.register(PlayerRelocator::onJoin);
 		CommandRegistrationCallback.EVENT.register(ReseedCommand::register);
+		ServerLifecycleEvents.SERVER_STARTED.register(PetRescue::spawnPending);
 	}
 }

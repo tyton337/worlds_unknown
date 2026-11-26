@@ -18,7 +18,6 @@ import java.util.Random;
 public final class ReseedCommand {
   private ReseedCommand() {}
 
-  /** Matches the signature of CommandRegistrationCallback. */
   public static void register(CommandDispatcher<ServerCommandSource> dispatcher,
                               CommandRegistryAccess registryAccess,
                               CommandManager.RegistrationEnvironment environment) {

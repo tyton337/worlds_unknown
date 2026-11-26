@@ -2,6 +2,7 @@ package com.tyton.worlds_unknown.reseed;
 
 import com.tyton.worlds_unknown.WorldsUnknown;
 import com.tyton.worlds_unknown.config.WorldsUnknownConfig;
+import net.minecraft.nbt.NbtCompound;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.util.WorldSavePath;
 
@@ -9,6 +10,7 @@ import java.io.IOException;
 import java.io.RandomAccessFile;
 import java.nio.file.Files;
 import java.nio.file.Path;
+import java.util.ArrayList;
 import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Set;
@@ -53,7 +55,8 @@ public final class Reseed {
         Set<String> enabled = new LinkedHashSet<>(config.resetDimensions);
         Path root = rootRaw.toAbsolutePath().normalize();
 
-        WorldsUnknown.LOGGER.info("Applying pending reseed. Center {}, {}; radius {}; End island radius {}; resetDimensions {}",
+        WorldsUnknown.LOGGER.info(
+            "Applying pending reseed. Center {}, {}; radius {}; End island radius {}; resetDimensions {}",
             cx, cz, config.radius, config.endCentralIslandRadius, enabled);
 
         List<Path> dirs;
@@ -71,20 +74,22 @@ public final class Reseed {
 
             matched.add(dim);
             String folder = dir.getFileName().toString();
+            Path petsRoot = (folder.equals("entities") && config.rescuePets) ? root : null;
             int cleared = switch (dim) {
                 case "minecraft:the_end" ->
-                    purgeFolder(dir, 0, 0, config.endCentralIslandRadius);
+                    purgeFolder(dir, 0, 0, config.endCentralIslandRadius, petsRoot);
                 case "minecraft:the_nether" ->
-                    purgeFolder(dir, cx / 8.0, cz / 8.0, config.radius / 8.0);
+                    purgeFolder(dir, cx / 8.0, cz / 8.0, config.radius / 8.0, petsRoot);
                 default ->
-                    purgeFolder(dir, cx, cz, config.radius);
+                    purgeFolder(dir, cx, cz, config.radius, petsRoot);
             };
             WorldsUnknown.LOGGER.info("Reset {} [{}]: cleared {} chunk(s)", dim, folder, cleared);
         }
 
         for (String dim : enabled) {
             if (!matched.contains(dim))
-                WorldsUnknown.LOGGER.warn("'{}' is in resetDimensions but no region, entities or poi folder was found for it. "
+                WorldsUnknown.LOGGER.warn(
+                    "'{}' is in resetDimensions but no region, entities or poi folder was found for it. "
                     + "Check the id, or ignore this if nobody has visited it yet.", dim);
         }
         if (!skipped.isEmpty())
@@ -108,7 +113,7 @@ public final class Reseed {
         return null;
     }
 
-    private static int purgeFolder(Path dir, double cx, double cz, double r) throws IOException {
+    private static int purgeFolder(Path dir, double cx, double cz, double r, Path petsRoot) throws IOException {
         int cleared = 0;
         try (var files = Files.list(dir)) {
             for (Path f : files.toList()) {
@@ -122,17 +127,21 @@ public final class Reseed {
                     byte[] h = new byte[8192];
                     raf.readFully(h);
                     boolean changed = false;
+                    List<NbtCompound> pets = new ArrayList<>();
                     for (int i = 0; i < 1024; i++) {
                         int o = i * 4;
                         if ((h[o] | h[o + 1] | h[o + 2] | h[o + 3]) == 0) continue;
                         int chx = rx * 32 + (i & 31), chz = rz * 32 + (i >> 5);
                         double dx = chx * 16 + 8 - cx, dz = chz * 16 + 8 - cz;
                         if (Math.hypot(dx, dz) > r) {
+                            if (petsRoot != null) PetRescue.collect(raf, h, i, pets);
                             for (int b = 0; b < 4; b++) { h[o + b] = 0; h[4096 + o + b] = 0; }
                             changed = true;
                             cleared++;
                         } else empty = false;
                     }
+
+                    if (petsRoot != null) PetRescue.save(petsRoot, pets);
                     if (changed) { raf.seek(0); raf.write(h); }
                 }
                 if (empty) Files.delete(f);
