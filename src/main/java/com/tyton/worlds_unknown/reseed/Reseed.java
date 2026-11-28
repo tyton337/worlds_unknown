@@ -5,6 +5,7 @@ import com.tyton.worlds_unknown.config.WorldsUnknownConfig;
 import net.minecraft.nbt.NbtCompound;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.util.WorldSavePath;
+import net.minecraft.util.math.BlockPos;
 
 import java.io.IOException;
 import java.io.RandomAccessFile;
@@ -48,6 +49,13 @@ public final class Reseed {
         } catch (IOException | RuntimeException e) {
             throw new RuntimeException("Reseed failed, refusing to start with a half-reset world", e);
         }
+    }
+
+    public static void schedulePending(MinecraftServer server, long seed) throws IOException {
+        BlockPos sp = server.getOverworld().getSpawnPos();
+        Path root = root(server);
+        Files.writeString(root.resolve("reseed_pending.txt"), seed + " " + sp.getX() + " " + sp.getZ());
+        Files.writeString(root.resolve("reseed_timer.txt"), Long.toString(System.currentTimeMillis()));
     }
 
     private static void purge(Path rootRaw, int cx, int cz) throws IOException {

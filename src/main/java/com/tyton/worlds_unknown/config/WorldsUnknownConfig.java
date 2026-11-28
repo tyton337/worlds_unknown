@@ -13,11 +13,10 @@ import java.util.List;
 
 public final class WorldsUnknownConfig {
     public int radius = 1024;
-
+    public int autoReseedIntervalMinutes = 10080;
+    public boolean autoReseedEnabled = false;
     public boolean rescuePets = true;
-
     public int endCentralIslandRadius = 256;
-
     public List<String> resetDimensions = new ArrayList<>(List.of("minecraft:overworld"));
 
     private static final Gson GSON = new GsonBuilder().setPrettyPrinting().create();
@@ -33,6 +32,7 @@ public final class WorldsUnknownConfig {
             if (c.resetDimensions == null) c.resetDimensions = new ArrayList<>();
             c.radius = Math.max(64, c.radius);
             c.endCentralIslandRadius = Math.max(64, c.endCentralIslandRadius);
+            c.autoReseedIntervalMinutes = Math.max(1, c.autoReseedIntervalMinutes);
             Files.writeString(file, GSON.toJson(c));
             return c;
         } catch (IOException | JsonParseException e) {

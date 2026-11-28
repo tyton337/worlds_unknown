@@ -9,7 +9,6 @@ import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.command.CommandManager;
 import net.minecraft.server.command.ServerCommandSource;
 import net.minecraft.text.Text;
-import net.minecraft.util.math.BlockPos;
 
 import java.io.IOException;
 import java.nio.file.Files;
@@ -31,11 +30,9 @@ public final class ReseedCommand {
 
   private static int schedule(ServerCommandSource src, long seed) {
     MinecraftServer server = src.getServer();
-    BlockPos sp = server.getOverworld().getSpawnPos();
     WorldsUnknownConfig config = WorldsUnknownConfig.load();
     try {
-      Files.writeString(Reseed.root(server).resolve("reseed_pending.txt"),
-          seed + " " + sp.getX() + " " + sp.getZ());
+      Reseed.schedulePending(server, seed);
     } catch (IOException e) {
       src.sendError(Text.literal("Could not write pending file"));
       return 0;
