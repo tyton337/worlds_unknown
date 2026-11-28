@@ -1,9 +1,30 @@
 # Worlds Unknown
 
-## Setup
+![Banner](src/main/resources/assets/worlds_unknown/banner.png)
 
-For setup instructions, please see the [Fabric Documentation page](https://docs.fabricmc.net/develop/getting-started/creating-a-project#setting-up) related to the IDE that you are using.
+Worlds Unknown allows you to reset the world periodically outside a given radius, so fresh content is always just outside your home. Once you run the mod once, this can be configured to work automatically.
 
-## License
+## Reseed Command
+By running **/reseed**, you can set up your world to reset outside the radius specified in the config file. After your world restarts, it will use a new seed to generate the world. **Note:** This can cause some biome blending issues, as everything at the edge of the border is freshly generated.
 
-This template is available under the CC0 license. Feel free to learn from it and incorporate it in your own projects.
+Any players or tamed entities outside the radius after a reset will be teleported  to the world spawn, so they will be safe from the refreshed chunks. All other entities will be purged.
+
+## Default Properties
+```
+{
+  "radius": 1024,
+  "autoReseedIntervalMinutes": 10080,
+  "autoReseedEnabled": false,
+  "rescuePets": true,
+  "endCentralIslandRadius": 256,
+  "resetDimensions": [
+    "minecraft:overworld"
+  ]
+}
+```
+**Radius** - The number of blocks from the world spawn that will be safe when the world is reseeded\
+**autoReseedIntervalMinutes** - The number of minutes between automatic reseeds. Default is 7 days (10080 minutes). This will include time when the world/server is not up and running.\
+**autoReseedEnabled** - Whether or not the world seed will change automatically.\
+**rescuePets** - Whether or not tamed entities will be teleported to the world spawn when the world is reseeded.\
+**endCentralIslandRadius** - The radius in The End dimension that will persist after a world is reseeded. This will only be used if The End is added to **resetDimensions**\
+**resetDimensions** - A list of dimensions that will be reset when the world is reseeded. If you wish for another modded dimension to be reset, add that dimension to this list.

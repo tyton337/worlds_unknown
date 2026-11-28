@@ -3,7 +3,7 @@
 	"id": "worlds_unknown",
 	"version": "${version}",
 	"name": "Worlds Unknown",
-	"description": "This mod allows you to reset the world outside of a given radius, allowing you to always have new areas to explore.",
+	"description": "Worlds Unknown allows you to reset the world periodically outside a given radius, so fresh content is always just outside your home. Once you run the mod once, this can be configured to work automatically.",
 	"authors": [
 		"Tyton337"
 	],
