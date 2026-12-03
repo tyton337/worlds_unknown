@@ -1,37 +1,37 @@
 {
-	"schemaVersion": 1,
-	"id": "worlds_unknown",
-	"version": "${version}",
-	"name": "Worlds Unknown",
-	"description": "Worlds Unknown allows you to reset the world periodically outside a given radius, so fresh content is always just outside your home. Once you run the mod once, this can be configured to work automatically.",
-	"authors": [
-		"Tyton337"
-	],
-	"contact": {
-		"homepage": "https://fabricmc.net/",
-		"sources": "https://github.com/FabricMC/fabric-example-mod"
-	},
-	"license": "MIT",
-	"icon": "assets/worlds_unknown/icon.png",
-	"environment": "*",
-	"entrypoints": {
-		"main": [
-			"com.tyton.worlds_unknown.WorldsUnknown"
-		],
-		"client": [
-			"com.tyton.worlds_unknown.WorldsUnknownClient"
-		],
-		"fabric-datagen": [
-			"com.tyton.worlds_unknown.WorldsUnknownDataGenerator"
-		]
-	},
-	"mixins": [
-		"worlds_unknown.mixins.json"
-	],
-	"depends": {
-		"fabricloader": ">=0.19.2",
-		"minecraft": "~1.20.1",
-		"java": ">=17",
-		"fabric-api": "*"
-	}
+  "schemaVersion": 1,
+  "id": "worlds_unknown",
+  "version": "${version}",
+  "name": "Worlds Unknown",
+  "description": "Worlds Unknown allows you to reset the world periodically outside a given radius, so fresh content is always just outside your home. Once you run the mod once, this can be configured to work automatically.",
+  "authors": [
+    "Tyton337"
+  ],
+  "contact": {
+    "homepage": "https://fabricmc.net/",
+    "sources": "https://github.com/FabricMC/fabric-example-mod"
+  },
+  "license": "MIT",
+  "icon": "assets/worlds_unknown/icon.png",
+  "environment": "*",
+  "entrypoints": {
+    "main": [
+      "com.tyton.worlds_unknown.WorldsUnknown"
+    ],
+    "client": [
+      "com.tyton.worlds_unknown.WorldsUnknownClient"
+    ],
+    "fabric-datagen": [
+      "com.tyton.worlds_unknown.WorldsUnknownDataGenerator"
+    ]
+  },
+  "mixins": [
+    "worlds_unknown.mixins.json"
+  ],
+  "depends": {
+    "fabricloader": ">=0.19.2",
+    "minecraft": "~1.20.1",
+    "java": ">=17",
+    "fabric-api": "*"
+  }
 }

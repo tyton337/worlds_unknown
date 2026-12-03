@@ -16,7 +16,8 @@ public final class AutoReseed {
   private static final int CHECK_INTERVAL_TICKS = 1200;
   private static int ticks;
 
-  private AutoReseed() {}
+  private AutoReseed() {
+  }
 
   public static void onTick(MinecraftServer server) {
     if (++ticks < CHECK_INTERVAL_TICKS) return;

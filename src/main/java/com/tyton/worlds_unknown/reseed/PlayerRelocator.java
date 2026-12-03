@@ -14,7 +14,8 @@ import java.util.ArrayList;
 public final class PlayerRelocator {
   private static final String TAG_PREFIX = "worlds_unknown_reseed_";
 
-  private PlayerRelocator() {}
+  private PlayerRelocator() {
+  }
 
   public static void onJoin(ServerPlayNetworkHandler handler, PacketSender sender, MinecraftServer server) {
     if (Reseed.epoch == null) return;

@@ -9,9 +9,9 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
 @Mixin(GeneratorOptions.class)
 public class GeneratorOptionsMixin {
-    @Inject(method = "getSeed", at = @At("HEAD"), cancellable = true)
-    private void reseed$seed(CallbackInfoReturnable<Long> cir) {
-        Long s = Reseed.seed;
-        if (s != null) cir.setReturnValue(s);
-    }
+  @Inject(method = "getSeed", at = @At("HEAD"), cancellable = true)
+  private void reseed$seed(CallbackInfoReturnable<Long> cir) {
+    Long s = Reseed.seed;
+    if (s != null) cir.setReturnValue(s);
+  }
 }

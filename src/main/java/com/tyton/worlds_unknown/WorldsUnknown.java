@@ -15,16 +15,16 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
 public class WorldsUnknown implements ModInitializer {
-	public static final String MOD_ID = "worlds_unknown";
-	public static final Logger LOGGER = LoggerFactory.getLogger(MOD_ID);
+  public static final String MOD_ID = "worlds_unknown";
+  public static final Logger LOGGER = LoggerFactory.getLogger(MOD_ID);
 
-	@Override
-	public void onInitialize() {
-		WorldsUnknownConfig.load();
-		ServerLifecycleEvents.SERVER_STARTING.register(Reseed::onStarting);
-		ServerPlayConnectionEvents.JOIN.register(PlayerRelocator::onJoin);
-		CommandRegistrationCallback.EVENT.register(ReseedCommand::register);
-		ServerLifecycleEvents.SERVER_STARTED.register(PetRescue::spawnPending);
-		ServerTickEvents.END_SERVER_TICK.register(AutoReseed::onTick);
-	}
+  @Override
+  public void onInitialize() {
+    WorldsUnknownConfig.load();
+    ServerLifecycleEvents.SERVER_STARTING.register(Reseed::onStarting);
+    ServerPlayConnectionEvents.JOIN.register(PlayerRelocator::onJoin);
+    CommandRegistrationCallback.EVENT.register(ReseedCommand::register);
+    ServerLifecycleEvents.SERVER_STARTED.register(PetRescue::spawnPending);
+    ServerTickEvents.END_SERVER_TICK.register(AutoReseed::onTick);
+  }
 }

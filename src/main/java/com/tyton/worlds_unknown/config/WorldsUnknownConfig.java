@@ -12,31 +12,31 @@ import java.util.ArrayList;
 import java.util.List;
 
 public final class WorldsUnknownConfig {
-    public int radius = 1024;
-    public int autoReseedIntervalMinutes = 10080;
-    public boolean autoReseedEnabled = false;
-    public boolean rescuePets = true;
-    public int endCentralIslandRadius = 256;
-    public List<String> resetDimensions = new ArrayList<>(List.of("minecraft:overworld"));
+  public int radius = 1024;
+  public int autoReseedIntervalMinutes = 10080;
+  public boolean autoReseedEnabled = false;
+  public boolean rescuePets = true;
+  public int endCentralIslandRadius = 256;
+  public List<String> resetDimensions = new ArrayList<>(List.of("minecraft:overworld"));
 
-    private static final Gson GSON = new GsonBuilder().setPrettyPrinting().create();
+  private static final Gson GSON = new GsonBuilder().setPrettyPrinting().create();
 
-    public static WorldsUnknownConfig load() {
-        Path dir = FabricLoader.getInstance().getConfigDir().resolve("Worlds Unknown");
-        Path file = dir.resolve("worlds_unknown.json");
-        try {
-            Files.createDirectories(dir);
-            WorldsUnknownConfig c = null;
-            if (Files.exists(file)) c = GSON.fromJson(Files.readString(file), WorldsUnknownConfig.class);
-            if (c == null) c = new WorldsUnknownConfig();
-            if (c.resetDimensions == null) c.resetDimensions = new ArrayList<>();
-            c.radius = Math.max(64, c.radius);
-            c.endCentralIslandRadius = Math.max(64, c.endCentralIslandRadius);
-            c.autoReseedIntervalMinutes = Math.max(1, c.autoReseedIntervalMinutes);
-            Files.writeString(file, GSON.toJson(c));
-            return c;
-        } catch (IOException | JsonParseException e) {
-            throw new RuntimeException("Could not read " + file, e);
-        }
+  public static WorldsUnknownConfig load() {
+    Path dir = FabricLoader.getInstance().getConfigDir().resolve("Worlds Unknown");
+    Path file = dir.resolve("worlds_unknown.json");
+    try {
+      Files.createDirectories(dir);
+      WorldsUnknownConfig c = null;
+      if (Files.exists(file)) c = GSON.fromJson(Files.readString(file), WorldsUnknownConfig.class);
+      if (c == null) c = new WorldsUnknownConfig();
+      if (c.resetDimensions == null) c.resetDimensions = new ArrayList<>();
+      c.radius = Math.max(64, c.radius);
+      c.endCentralIslandRadius = Math.max(64, c.endCentralIslandRadius);
+      c.autoReseedIntervalMinutes = Math.max(1, c.autoReseedIntervalMinutes);
+      Files.writeString(file, GSON.toJson(c));
+      return c;
+    } catch (IOException | JsonParseException e) {
+      throw new RuntimeException("Could not read " + file, e);
     }
+  }
 }

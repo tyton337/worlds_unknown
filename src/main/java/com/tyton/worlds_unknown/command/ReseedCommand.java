@@ -15,7 +15,8 @@ import java.nio.file.Files;
 import java.util.Random;
 
 public final class ReseedCommand {
-  private ReseedCommand() {}
+  private ReseedCommand() {
+  }
 
   public static void register(CommandDispatcher<ServerCommandSource> dispatcher,
                               CommandRegistryAccess registryAccess,

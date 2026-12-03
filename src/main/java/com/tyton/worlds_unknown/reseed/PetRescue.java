@@ -29,7 +29,8 @@ public final class PetRescue {
   private static final Logger LOGGER = WorldsUnknown.LOGGER;
   private static final String FILE = "reseed_pets.nbt";
 
-  private PetRescue() {}
+  private PetRescue() {
+  }
 
   static void collect(RandomAccessFile raf, byte[] header, int index, List<NbtCompound> out) {
     int o = index * 4;
@@ -46,8 +47,11 @@ public final class PetRescue {
       switch (type) {
         case 1 -> in = new GZIPInputStream(in);
         case 2 -> in = new InflaterInputStream(in);
-        case 3 -> { }
-        default -> { return; }
+        case 3 -> {
+        }
+        default -> {
+          return;
+        }
       }
       NbtCompound chunk;
       try (DataInputStream dis = new DataInputStream(new BufferedInputStream(in))) {
@@ -79,7 +83,10 @@ public final class PetRescue {
     }
     int added = 0;
     for (NbtCompound e : found) {
-      if (seen.add(e.getUuid("UUID"))) { list.add(e); added++; }
+      if (seen.add(e.getUuid("UUID"))) {
+        list.add(e);
+        added++;
+      }
     }
     NbtCompound data = new NbtCompound();
     data.put("Pets", list);
