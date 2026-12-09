@@ -21,7 +21,7 @@ public class WorldsUnknown implements ModInitializer {
 
   @Override
   public void onInitialize() {
-    WorldsUnknownConfig.load();
+    WorldsUnknownConfig.loadAndSave();
     ServerLifecycleEvents.SERVER_STARTING.register(Reseed::onStarting);
     ServerPlayConnectionEvents.JOIN.register(PlayerRelocator::onJoin);
     CommandRegistrationCallback.EVENT.register(ReseedCommand::register);

@@ -26,7 +26,13 @@ public final class AutoReseed {
   }
 
   private static void check(MinecraftServer server) {
-    WorldsUnknownConfig config = WorldsUnknownConfig.load();
+    WorldsUnknownConfig config;
+    try {
+      config = WorldsUnknownConfig.load();
+    } catch (RuntimeException e) {
+      LOGGER.warn("Auto reseed check skipped: could not read config", e);
+      return;
+    }
     LOGGER.info("Auto reseed check: enabled={}, interval={} min, pending={}",
         config.autoReseedEnabled, config.autoReseedIntervalMinutes,
         Files.exists(Reseed.root(server).resolve("reseed_pending.txt")));

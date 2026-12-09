@@ -1,5 +1,6 @@
 package com.tyton.worlds_unknown.border;
 
+import com.tyton.worlds_unknown.WorldsUnknown;
 import com.tyton.worlds_unknown.config.WorldsUnknownConfig;
 import net.minecraft.particle.DustParticleEffect;
 import net.minecraft.server.MinecraftServer;
@@ -11,22 +12,30 @@ import org.joml.Vector3f;
 
 public final class SafeBorder {
   public static final String SHOW_TAG = "worlds_unknown_show_border";
-  private static final int DRAW_INTERVAL_TICKS = 10;
+  private static final int DRAW_INTERVAL_TICKS = 20;
   private static final int CONFIG_RELOAD_TICKS = 200;
   private static final int VIEW_CHUNKS = 3;
   private static final double MAX_DISTANCE = 40;
-  private static final DustParticleEffect PARTICLE = new DustParticleEffect(new Vector3f(0.7f, 0.2f, 1.0f), 1.5f);
+  private static final DustParticleEffect PARTICLE = new DustParticleEffect(new Vector3f(0.7f, 0.2f, 1.0f), 2.0f);
   private static WorldsUnknownConfig config;
   private static int ticks;
   private static int configTicks;
+  private static boolean configBroken;
 
   private SafeBorder() {
   }
 
   public static void onTick(MinecraftServer server) {
     if (config == null || ++configTicks >= CONFIG_RELOAD_TICKS) {
-      config = WorldsUnknownConfig.load();
       configTicks = 0;
+      try {
+        config = WorldsUnknownConfig.load();
+        configBroken = false;
+      } catch (RuntimeException e) {
+        if (config == null) config = new WorldsUnknownConfig();
+        if (!configBroken) WorldsUnknown.LOGGER.warn("Could not reload config, keeping the previous settings", e);
+        configBroken = true;
+      }
     }
     if (++ticks < DRAW_INTERVAL_TICKS) {
       return;
@@ -41,7 +50,7 @@ public final class SafeBorder {
   }
 
   public static boolean enabledForAll() {
-    return config != null ? config.showSafeBorder : WorldsUnknownConfig.load().showSafeBorder;
+    return config != null && config.showSafeBorder;
   }
 
   private static void draw(MinecraftServer server, ServerPlayerEntity player) {
@@ -87,12 +96,12 @@ public final class SafeBorder {
 
   private static void drawEdge(ServerWorld world, ServerPlayerEntity player, int startX, int startZ, boolean alongZ) {
     double baseY = Math.floor(player.getY());
-    for (int i = 0; i <= 16; i += 2) {
+    for (int i = 0; i < 16; i += 3) {
       double x = alongZ ? startX : startX + i;
       double z = alongZ ? startZ + i : startZ;
       double dx = x - player.getX(), dz = z - player.getZ();
       if (dx * dx + dz * dz > MAX_DISTANCE * MAX_DISTANCE) continue;
-      for (int y = -1; y <= 3; y++) {
+      for (int y = 0; y < 3; y++) {
         world.spawnParticles(player, PARTICLE, true, x, baseY + y + 0.5, z, 1, 0, 0, 0, 0);
       }
     }

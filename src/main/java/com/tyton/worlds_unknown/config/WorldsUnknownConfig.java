@@ -23,10 +23,8 @@ public final class WorldsUnknownConfig {
   private static final Gson GSON = new GsonBuilder().setPrettyPrinting().create();
 
   public static WorldsUnknownConfig load() {
-    Path dir = FabricLoader.getInstance().getConfigDir().resolve("Worlds Unknown");
-    Path file = dir.resolve("worlds_unknown.json");
+    Path file = file();
     try {
-      Files.createDirectories(dir);
       WorldsUnknownConfig c = null;
       if (Files.exists(file)) c = GSON.fromJson(Files.readString(file), WorldsUnknownConfig.class);
       if (c == null) c = new WorldsUnknownConfig();
@@ -34,10 +32,25 @@ public final class WorldsUnknownConfig {
       c.radius = Math.max(64, c.radius);
       c.endCentralIslandRadius = Math.max(64, c.endCentralIslandRadius);
       c.autoReseedIntervalMinutes = Math.max(1, c.autoReseedIntervalMinutes);
-      Files.writeString(file, GSON.toJson(c));
       return c;
     } catch (IOException | JsonParseException e) {
       throw new RuntimeException("Could not read " + file, e);
     }
+  }
+
+  public static WorldsUnknownConfig loadAndSave() {
+    WorldsUnknownConfig c = load();
+    Path file = file();
+    try {
+      Files.createDirectories(file.getParent());
+      Files.writeString(file, GSON.toJson(c));
+    } catch (IOException e) {
+      throw new RuntimeException("Could not write " + file, e);
+    }
+    return c;
+  }
+
+  private static Path file() {
+    return FabricLoader.getInstance().getConfigDir().resolve("Worlds Unknown").resolve("worlds_unknown.json");
   }
 }
