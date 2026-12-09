@@ -1,9 +1,9 @@
 package com.tyton.worlds_unknown.reseed;
 
+import com.tyton.worlds_unknown.Messages;
 import com.tyton.worlds_unknown.WorldsUnknown;
 import com.tyton.worlds_unknown.config.WorldsUnknownConfig;
 import net.minecraft.server.MinecraftServer;
-import net.minecraft.text.Text;
 import org.slf4j.Logger;
 
 import java.io.IOException;
@@ -50,7 +50,7 @@ public final class AutoReseed {
       Reseed.schedulePending(server, seed);
       LOGGER.info("Auto reseed scheduled with seed {}. It will be applied on the next restart.", seed);
       server.getPlayerManager().broadcast(
-          Text.literal("An automatic reseed has been scheduled and will apply on the next server restart."), false);
+          Messages.get("worlds_unknown.auto_reseed.scheduled"), false);
     } catch (IOException e) {
       LOGGER.error("Auto reseed failed to schedule", e);
     }

@@ -1,0 +1,12 @@
+{
+  "worlds_unknown.command.reseed.write_failed": "No se pudo escribir el archivo pendiente",
+  "worlds_unknown.command.reseed.scheduled": "Reseed programado: semilla %1$s, se conservan %2$s bloques alrededor del punto de aparición en %3$s. Se aplicará en el próximo reinicio. Usa /reseed cancel para cancelarlo.",
+  "worlds_unknown.command.reseed.cancelled": "Se canceló el reseed pendiente.",
+  "worlds_unknown.command.reseed.nothing_pending": "No hay nada pendiente.",
+  "worlds_unknown.command.reseed.cancel_failed": "No se pudo cancelar",
+  "worlds_unknown.command.border.enabled_for_all": "El borde seguro ya se muestra a todos (showSafeBorder está activado en la configuración).",
+  "worlds_unknown.command.border.shown": "Borde seguro visible.",
+  "worlds_unknown.command.border.hidden": "Borde seguro oculto.",
+  "worlds_unknown.auto_reseed.scheduled": "Se programó un reseed automático que se aplicará en el próximo reinicio del servidor.",
+  "worlds_unknown.reseed.relocated": "El mundo cambió de semilla. Se te movió al punto de aparición del mundo."
+}

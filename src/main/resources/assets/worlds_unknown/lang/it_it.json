@@ -1,0 +1,12 @@
+{
+  "worlds_unknown.command.reseed.write_failed": "Impossibile scrivere il file in sospeso",
+  "worlds_unknown.command.reseed.scheduled": "Reseed programmato: seme %1$s, verranno mantenuti %2$s blocchi attorno allo spawn in %3$s. Verrà applicato al prossimo riavvio. Usa /reseed cancel per annullare.",
+  "worlds_unknown.command.reseed.cancelled": "Reseed in sospeso annullato.",
+  "worlds_unknown.command.reseed.nothing_pending": "Niente in sospeso.",
+  "worlds_unknown.command.reseed.cancel_failed": "Impossibile annullare",
+  "worlds_unknown.command.border.enabled_for_all": "Il confine sicuro è già mostrato a tutti (showSafeBorder è attivo nella configurazione).",
+  "worlds_unknown.command.border.shown": "Confine sicuro mostrato.",
+  "worlds_unknown.command.border.hidden": "Confine sicuro nascosto.",
+  "worlds_unknown.auto_reseed.scheduled": "È stato programmato un reseed automatico che verrà applicato al prossimo riavvio del server.",
+  "worlds_unknown.reseed.relocated": "Il mondo ha cambiato seme. Sei stato spostato allo spawn del mondo."
+}

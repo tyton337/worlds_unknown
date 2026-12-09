@@ -1,0 +1,12 @@
+{
+  "worlds_unknown.command.reseed.write_failed": "대기 파일을 쓸 수 없습니다",
+  "worlds_unknown.command.reseed.scheduled": "리시드 예약됨: 시드 %1$s, %3$s에서 스폰 주변 %2$s블록을 유지합니다. 다음 재시작 시 적용됩니다. 취소하려면 /reseed cancel을 사용하세요.",
+  "worlds_unknown.command.reseed.cancelled": "대기 중인 리시드를 취소했습니다.",
+  "worlds_unknown.command.reseed.nothing_pending": "대기 중인 작업이 없습니다.",
+  "worlds_unknown.command.reseed.cancel_failed": "취소할 수 없습니다",
+  "worlds_unknown.command.border.enabled_for_all": "안전 경계가 이미 모두에게 표시되고 있습니다(설정에서 showSafeBorder가 활성화됨).",
+  "worlds_unknown.command.border.shown": "안전 경계를 표시합니다.",
+  "worlds_unknown.command.border.hidden": "안전 경계를 숨깁니다.",
+  "worlds_unknown.auto_reseed.scheduled": "자동 리시드가 예약되었으며 다음 서버 재시작 시 적용됩니다.",
+  "worlds_unknown.reseed.relocated": "월드가 리시드되었습니다. 월드 스폰 지점으로 이동되었습니다."
+}

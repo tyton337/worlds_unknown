@@ -1,11 +1,11 @@
 package com.tyton.worlds_unknown.reseed;
 
+import com.tyton.worlds_unknown.Messages;
 import net.fabricmc.fabric.api.networking.v1.PacketSender;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.network.ServerPlayNetworkHandler;
 import net.minecraft.server.network.ServerPlayerEntity;
 import net.minecraft.server.world.ServerWorld;
-import net.minecraft.text.Text;
 import net.minecraft.util.math.BlockPos;
 import net.minecraft.world.Heightmap;
 
@@ -37,6 +37,6 @@ public final class PlayerRelocator {
     player.teleport(overworld, spawn.getX() + 0.5, y, spawn.getZ() + 0.5,
         player.getYaw(), player.getPitch());
     player.fallDistance = 0;
-    player.sendMessage(Text.literal("The world was reseeded. You have been moved to world spawn."));
+    player.sendMessage(Messages.get("worlds_unknown.reseed.relocated"));
   }
 }

@@ -9,7 +9,6 @@ import net.fabricmc.fabric.api.event.lifecycle.v1.ServerLifecycleEvents;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.command.CommandManager;
 import net.minecraft.server.command.ServerCommandSource;
-import net.minecraft.text.Text;
 import net.minecraft.util.math.BlockPos;
 
 import java.io.IOException;
@@ -38,21 +37,21 @@ public class ReseedMod implements ModInitializer {
       Files.writeString(Reseed.root(server).resolve("reseed_pending.txt"),
           seed + " " + sp.getX() + " " + sp.getZ());
     } catch (IOException e) {
-      src.sendError(Text.literal("Could not write pending file"));
+      src.sendError(Messages.get("worlds_unknown.command.reseed.write_failed"));
       return 0;
     }
-    src.sendFeedback(() -> Text.literal("Reseed scheduled: seed " + seed + ", keeping " + config.radius
-        + " blocks around spawn in " + config.resetDimensions
-        + ". Applies on next restart. Use /reseed cancel to abort."), true);
+    src.sendFeedback(() -> Messages.get("worlds_unknown.command.reseed.scheduled",
+        String.valueOf(seed), String.valueOf(config.radius), String.join(", ", config.resetDimensions)), true);
     return 1;
   }
 
   private static int cancel(ServerCommandSource src) {
     try {
       boolean had = Files.deleteIfExists(Reseed.root(src.getServer()).resolve("reseed_pending.txt"));
-      src.sendFeedback(() -> Text.literal(had ? "Pending reseed cancelled." : "Nothing pending."), false);
+      src.sendFeedback(() -> Messages.get(had
+          ? "worlds_unknown.command.reseed.cancelled" : "worlds_unknown.command.reseed.nothing_pending"), false);
     } catch (IOException e) {
-      src.sendError(Text.literal("Could not cancel"));
+      src.sendError(Messages.get("worlds_unknown.command.reseed.cancel_failed"));
       return 0;
     }
     return 1;

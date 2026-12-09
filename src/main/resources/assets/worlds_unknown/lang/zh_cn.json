@@ -1,0 +1,12 @@
+{
+  "worlds_unknown.command.reseed.write_failed": "无法写入待处理文件",
+  "worlds_unknown.command.reseed.scheduled": "已计划重置种子：种子 %1$s，将在 %3$s 中保留出生点周围 %2$s 格。将在下次重启时生效。使用 /reseed cancel 取消。",
+  "worlds_unknown.command.reseed.cancelled": "已取消待处理的种子重置。",
+  "worlds_unknown.command.reseed.nothing_pending": "没有待处理的操作。",
+  "worlds_unknown.command.reseed.cancel_failed": "无法取消",
+  "worlds_unknown.command.border.enabled_for_all": "安全边界已对所有人显示（配置中已启用 showSafeBorder）。",
+  "worlds_unknown.command.border.shown": "已显示安全边界。",
+  "worlds_unknown.command.border.hidden": "已隐藏安全边界。",
+  "worlds_unknown.auto_reseed.scheduled": "已计划自动重置种子，将在下次服务器重启时生效。",
+  "worlds_unknown.reseed.relocated": "世界种子已重置。你已被传送至世界出生点。"
+}

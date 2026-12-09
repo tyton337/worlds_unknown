@@ -1,0 +1,12 @@
+{
+  "worlds_unknown.command.reseed.write_failed": "Nie udało się zapisać pliku oczekującego",
+  "worlds_unknown.command.reseed.scheduled": "Zaplanowano reseed: ziarno %1$s, zachowane zostanie %2$s bloków wokół spawnu w %3$s. Zostanie zastosowany przy następnym restarcie. Użyj /reseed cancel, aby anulować.",
+  "worlds_unknown.command.reseed.cancelled": "Anulowano oczekujący reseed.",
+  "worlds_unknown.command.reseed.nothing_pending": "Nic nie oczekuje.",
+  "worlds_unknown.command.reseed.cancel_failed": "Nie udało się anulować",
+  "worlds_unknown.command.border.enabled_for_all": "Bezpieczna granica jest już widoczna dla wszystkich (showSafeBorder jest włączone w konfiguracji).",
+  "worlds_unknown.command.border.shown": "Bezpieczna granica widoczna.",
+  "worlds_unknown.command.border.hidden": "Bezpieczna granica ukryta.",
+  "worlds_unknown.auto_reseed.scheduled": "Zaplanowano automatyczny reseed, który zostanie zastosowany przy następnym restarcie serwera.",
+  "worlds_unknown.reseed.relocated": "Świat otrzymał nowe ziarno. Przeniesiono cię na spawn świata."
+}

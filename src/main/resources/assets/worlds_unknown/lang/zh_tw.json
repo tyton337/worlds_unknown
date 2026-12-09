@@ -1,0 +1,12 @@
+{
+  "worlds_unknown.command.reseed.write_failed": "無法寫入待處理檔案",
+  "worlds_unknown.command.reseed.scheduled": "已排定重設種子：種子 %1$s，將在 %3$s 中保留重生點周圍 %2$s 格。將於下次重新啟動時套用。使用 /reseed cancel 取消。",
+  "worlds_unknown.command.reseed.cancelled": "已取消待處理的種子重設。",
+  "worlds_unknown.command.reseed.nothing_pending": "沒有待處理的項目。",
+  "worlds_unknown.command.reseed.cancel_failed": "無法取消",
+  "worlds_unknown.command.border.enabled_for_all": "安全邊界已對所有人顯示（設定中已啟用 showSafeBorder）。",
+  "worlds_unknown.command.border.shown": "已顯示安全邊界。",
+  "worlds_unknown.command.border.hidden": "已隱藏安全邊界。",
+  "worlds_unknown.auto_reseed.scheduled": "已排定自動重設種子，將於下次伺服器重新啟動時套用。",
+  "worlds_unknown.reseed.relocated": "世界種子已重設。你已被傳送至世界重生點。"
+}

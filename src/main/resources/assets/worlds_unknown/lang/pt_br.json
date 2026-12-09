@@ -1,0 +1,12 @@
+{
+  "worlds_unknown.command.reseed.write_failed": "Não foi possível gravar o arquivo pendente",
+  "worlds_unknown.command.reseed.scheduled": "Reseed agendado: semente %1$s, mantendo %2$s blocos ao redor do spawn em %3$s. Será aplicado na próxima reinicialização. Use /reseed cancel para cancelar.",
+  "worlds_unknown.command.reseed.cancelled": "Reseed pendente cancelado.",
+  "worlds_unknown.command.reseed.nothing_pending": "Nada pendente.",
+  "worlds_unknown.command.reseed.cancel_failed": "Não foi possível cancelar",
+  "worlds_unknown.command.border.enabled_for_all": "A borda segura já está sendo mostrada para todos (showSafeBorder está ativado na configuração).",
+  "worlds_unknown.command.border.shown": "Borda segura exibida.",
+  "worlds_unknown.command.border.hidden": "Borda segura ocultada.",
+  "worlds_unknown.auto_reseed.scheduled": "Um reseed automático foi agendado e será aplicado na próxima reinicialização do servidor.",
+  "worlds_unknown.reseed.relocated": "O mundo recebeu uma nova semente. Você foi movido para o spawn do mundo."
+}

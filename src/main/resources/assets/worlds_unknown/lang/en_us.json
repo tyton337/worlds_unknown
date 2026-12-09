@@ -1,0 +1,12 @@
+{
+  "worlds_unknown.command.reseed.write_failed": "Could not write pending file",
+  "worlds_unknown.command.reseed.scheduled": "Reseed scheduled: seed %1$s, keeping %2$s blocks around spawn in %3$s. Applies on next restart. Use /reseed cancel to abort.",
+  "worlds_unknown.command.reseed.cancelled": "Pending reseed cancelled.",
+  "worlds_unknown.command.reseed.nothing_pending": "Nothing pending.",
+  "worlds_unknown.command.reseed.cancel_failed": "Could not cancel",
+  "worlds_unknown.command.border.enabled_for_all": "The safe border is already shown to everyone (showSafeBorder is enabled in the config).",
+  "worlds_unknown.command.border.shown": "Safe border shown.",
+  "worlds_unknown.command.border.hidden": "Safe border hidden.",
+  "worlds_unknown.auto_reseed.scheduled": "An automatic reseed has been scheduled and will apply on the next server restart.",
+  "worlds_unknown.reseed.relocated": "The world was reseeded. You have been moved to world spawn."
+}

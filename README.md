@@ -14,6 +14,15 @@ everything at the edge of the border is freshly generated.
 Any players or tamed entities outside the radius after a reset will be teleported to the world spawn, so they will be
 safe from the refreshed chunks. All other entities will be purged.
 
+## Safe Border
+
+The edge of the safe area is drawn with purple particles, so players can see where the world will be reset. The border
+follows chunk edges, matching exactly which chunks are kept, and is only shown in dimensions listed in
+**resetDimensions**. It only needs to be installed on the server.
+
+If **showSafeBorder** is turned off in the config, ops can still see the border themselves with **/reseed border**
+(toggle), **/reseed border on** or **/reseed border off**. This setting is per player and is kept across restarts.
+
 ## Default Properties
 
 ```
@@ -23,6 +32,7 @@ safe from the refreshed chunks. All other entities will be purged.
   "autoReseedEnabled": false,
   "rescuePets": true,
   "endCentralIslandRadius": 256,
+  "showSafeBorder": true,
   "resetDimensions": [
     "minecraft:overworld"
   ]
@@ -36,5 +46,6 @@ will include time when the world/server is not up and running.\
 **rescuePets** - Whether or not tamed entities will be teleported to the world spawn when the world is reseeded.\
 **endCentralIslandRadius** - The radius in The End dimension that will persist after a world is reseeded. This will only
 be used if The End is added to **resetDimensions**\
+**showSafeBorder** - Whether or not the edge of the safe area is shown to all players.\
 **resetDimensions** - A list of dimensions that will be reset when the world is reseeded. If you wish for another modded
 dimension to be reset, add that dimension to this list.

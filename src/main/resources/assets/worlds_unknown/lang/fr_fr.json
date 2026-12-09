@@ -1,0 +1,12 @@
+{
+  "worlds_unknown.command.reseed.write_failed": "Impossible d'écrire le fichier en attente",
+  "worlds_unknown.command.reseed.scheduled": "Reseed programmé : graine %1$s, %2$s blocs conservés autour du point d'apparition dans %3$s. Appliqué au prochain redémarrage. Utilisez /reseed cancel pour annuler.",
+  "worlds_unknown.command.reseed.cancelled": "Reseed en attente annulé.",
+  "worlds_unknown.command.reseed.nothing_pending": "Rien en attente.",
+  "worlds_unknown.command.reseed.cancel_failed": "Impossible d'annuler",
+  "worlds_unknown.command.border.enabled_for_all": "La bordure de sécurité est déjà affichée pour tout le monde (showSafeBorder est activé dans la configuration).",
+  "worlds_unknown.command.border.shown": "Bordure de sécurité affichée.",
+  "worlds_unknown.command.border.hidden": "Bordure de sécurité masquée.",
+  "worlds_unknown.auto_reseed.scheduled": "Un reseed automatique a été programmé et sera appliqué au prochain redémarrage du serveur.",
+  "worlds_unknown.reseed.relocated": "Le monde a changé de graine. Vous avez été déplacé au point d'apparition du monde."
+}

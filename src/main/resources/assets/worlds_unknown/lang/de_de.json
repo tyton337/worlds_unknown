@@ -1,0 +1,12 @@
+{
+  "worlds_unknown.command.reseed.write_failed": "Ausstehende Datei konnte nicht geschrieben werden",
+  "worlds_unknown.command.reseed.scheduled": "Reseed geplant: Seed %1$s, %2$s Blöcke um den Spawn bleiben in %3$s erhalten. Wird beim nächsten Neustart angewendet. Mit /reseed cancel abbrechen.",
+  "worlds_unknown.command.reseed.cancelled": "Ausstehender Reseed abgebrochen.",
+  "worlds_unknown.command.reseed.nothing_pending": "Nichts ausstehend.",
+  "worlds_unknown.command.reseed.cancel_failed": "Abbrechen fehlgeschlagen",
+  "worlds_unknown.command.border.enabled_for_all": "Die sichere Grenze wird bereits allen angezeigt (showSafeBorder ist in der Konfiguration aktiviert).",
+  "worlds_unknown.command.border.shown": "Sichere Grenze eingeblendet.",
+  "worlds_unknown.command.border.hidden": "Sichere Grenze ausgeblendet.",
+  "worlds_unknown.auto_reseed.scheduled": "Ein automatischer Reseed wurde geplant und wird beim nächsten Serverneustart angewendet.",
+  "worlds_unknown.reseed.relocated": "Die Welt hat einen neuen Seed erhalten. Du wurdest zum Weltspawn teleportiert."
+}

@@ -1,0 +1,12 @@
+{
+  "worlds_unknown.command.reseed.write_failed": "保留ファイルを書き込めませんでした",
+  "worlds_unknown.command.reseed.scheduled": "リシードを予約しました: シード %1$s、%3$s のスポーン周辺 %2$s ブロックを保持します。次回の再起動時に適用されます。中止するには /reseed cancel を使用してください。",
+  "worlds_unknown.command.reseed.cancelled": "保留中のリシードをキャンセルしました。",
+  "worlds_unknown.command.reseed.nothing_pending": "保留中のものはありません。",
+  "worlds_unknown.command.reseed.cancel_failed": "キャンセルできませんでした",
+  "worlds_unknown.command.border.enabled_for_all": "安全境界はすでに全員に表示されています（設定で showSafeBorder が有効です）。",
+  "worlds_unknown.command.border.shown": "安全境界を表示しました。",
+  "worlds_unknown.command.border.hidden": "安全境界を非表示にしました。",
+  "worlds_unknown.auto_reseed.scheduled": "自動リシードが予約されました。次回のサーバー再起動時に適用されます。",
+  "worlds_unknown.reseed.relocated": "ワールドがリシードされました。ワールドのスポーン地点に移動しました。"
+}

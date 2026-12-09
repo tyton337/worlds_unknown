@@ -17,6 +17,7 @@ public final class WorldsUnknownConfig {
   public boolean autoReseedEnabled = false;
   public boolean rescuePets = true;
   public int endCentralIslandRadius = 256;
+  public boolean showSafeBorder = true;
   public List<String> resetDimensions = new ArrayList<>(List.of("minecraft:overworld"));
 
   private static final Gson GSON = new GsonBuilder().setPrettyPrinting().create();

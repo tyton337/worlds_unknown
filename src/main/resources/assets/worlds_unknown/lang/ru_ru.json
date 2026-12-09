@@ -1,0 +1,12 @@
+{
+  "worlds_unknown.command.reseed.write_failed": "Не удалось записать файл ожидания",
+  "worlds_unknown.command.reseed.scheduled": "Смена сида запланирована: сид %1$s, сохраняется %2$s блоков вокруг точки появления в %3$s. Применится при следующем перезапуске. Используйте /reseed cancel для отмены.",
+  "worlds_unknown.command.reseed.cancelled": "Запланированная смена сида отменена.",
+  "worlds_unknown.command.reseed.nothing_pending": "Ничего не запланировано.",
+  "worlds_unknown.command.reseed.cancel_failed": "Не удалось отменить",
+  "worlds_unknown.command.border.enabled_for_all": "Безопасная граница уже показана всем (в конфигурации включён showSafeBorder).",
+  "worlds_unknown.command.border.shown": "Безопасная граница показана.",
+  "worlds_unknown.command.border.hidden": "Безопасная граница скрыта.",
+  "worlds_unknown.auto_reseed.scheduled": "Запланирована автоматическая смена сида. Она применится при следующем перезапуске сервера.",
+  "worlds_unknown.reseed.relocated": "Сид мира был изменён. Вы перемещены на точку появления мира."
+}

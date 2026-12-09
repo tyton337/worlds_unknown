@@ -1,5 +1,6 @@
 package com.tyton.worlds_unknown;
 
+import com.tyton.worlds_unknown.border.SafeBorder;
 import com.tyton.worlds_unknown.command.ReseedCommand;
 import com.tyton.worlds_unknown.config.WorldsUnknownConfig;
 import com.tyton.worlds_unknown.reseed.AutoReseed;
@@ -26,5 +27,6 @@ public class WorldsUnknown implements ModInitializer {
     CommandRegistrationCallback.EVENT.register(ReseedCommand::register);
     ServerLifecycleEvents.SERVER_STARTED.register(PetRescue::spawnPending);
     ServerTickEvents.END_SERVER_TICK.register(AutoReseed::onTick);
+    ServerTickEvents.END_SERVER_TICK.register(SafeBorder::onTick);
   }
 }
